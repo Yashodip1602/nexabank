@@ -6,7 +6,7 @@ LABEL maintainer="sufyanwithcode <https://github.com/sufyanwithcode>"
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci
+RUN npm install
 
 COPY . .
 ARG REACT_APP_API_URL=http://localhost:5000/api

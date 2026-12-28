@@ -4,7 +4,7 @@
 FROM node:20-alpine AS deps
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
 # ─────────────────────────────────────────
 # Stage 2 – Final image
@@ -24,6 +24,7 @@ RUN addgroup -g 1001 -S nodejs && adduser -S nodeuser -u 1001
 COPY --from=deps /app/node_modules ./node_modules
 COPY --chown=nodeuser:nodejs . .
 
+RUN mkdir -p /app/logs && chown -R nodeuser:nodejs /app
 USER nodeuser
 
 EXPOSE 5000

@@ -4,7 +4,7 @@ import {
   LayoutDashboard, CreditCard, ArrowLeftRight,
   Landmark, Shield, LogOut, Menu, X, Building2
 } from "lucide-react";
-import useAuthStore from "./utils/authStore";
+import useAuthStore from "../utils/authStore";
 import toast from "react-hot-toast";
 
 const navItems = [

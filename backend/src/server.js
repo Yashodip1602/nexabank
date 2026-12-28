@@ -1,7 +1,7 @@
 require("dotenv").config();
 const app = require("./app");
 const logger = require("./config/logger");
-const { connectDB } = require("./config/database");
+const { connectDB, initializeSchema } = require("./config/database");
 const { connectRedis } = require("./config/redis");
 
 const PORT = process.env.PORT || 5000;
@@ -9,6 +9,7 @@ const PORT = process.env.PORT || 5000;
 async function bootstrap() {
   try {
     await connectDB();
+    await initializeSchema();
     await connectRedis();
 
     app.listen(PORT, "0.0.0.0", () => {

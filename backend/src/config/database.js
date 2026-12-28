@@ -1,4 +1,6 @@
 const { Pool } = require("pg");
+const fs = require("fs");
+const path = require("path");
 const logger = require("./logger");
 
 const pool = new Pool({
@@ -22,6 +24,12 @@ async function connectDB() {
   }
 }
 
+async function initializeSchema() {
+  const schema = fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8");
+  await pool.query(schema);
+  logger.info("PostgreSQL tables are ready");
+}
+
 async function query(text, params) {
   const start = Date.now();
   const res = await pool.query(text, params);
@@ -34,4 +42,4 @@ async function getClient() {
   return pool.connect();
 }
 
-module.exports = { connectDB, query, getClient, pool };
+module.exports = { connectDB, initializeSchema, query, getClient, pool };
